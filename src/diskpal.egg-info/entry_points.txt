@@ -1,0 +1,2 @@
+[console_scripts]
+diskpal = disk_manager.cli:main

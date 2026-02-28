@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "diskpal"
+version = "0.1.0"
+description = "GUI tool to create and mount Linux partitions and manage NTFS visibility"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+  "coverage>=7.6.0",
+  "ruff>=0.9.0",
+  "pre-commit>=3.7.0",
+]
+
+[project.scripts]
+diskpal = "disk_manager.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+disk_manager = ["scripts/*.sh"]
+
+[tool.uv]
+package = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.coverage.run]
+branch = true
+source = ["disk_manager"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
